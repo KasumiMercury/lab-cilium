@@ -53,6 +53,7 @@ envoy:
     requests:
       cpu: 10m
       memory: 64Mi
+  xffNumTrustedHopsL7PolicyIngress: 1
 
 # Restart the agents when cilium-config changes; most settings are only read at startup
 rollOutCiliumPods: true
@@ -69,6 +70,7 @@ socketLB:
 # Gateways get a LoadBalancer Service whose IP comes from Cilium LB IPAM (pool defined in the ArgoCD repo).
 gatewayAPI:
   enabled: true
+  xffNumTrustedHops: 1
 
 # Metrics. The agent (:9962), operator (:9963), Envoy (:9964) and Hubble (:9965) serve Prometheus metrics on
 # host ports. The scrape configuration lives in the ArgoCD repo (PodMonitors): the chart's ServiceMonitors need
@@ -94,6 +96,16 @@ dashboards:
     grafana_folder: Cilium
 
 hubble:
+  redact:
+    enabled: true
+    http:
+      urlQuery: true
+      headers:
+        deny:
+          - Authorization
+          - Proxy-Authorization
+          - Cookie
+          - Set-Cookie
   metrics:
     # labelsContext adds source/destination namespaces, used by the per-namespace Hubble dashboards
     enabled:

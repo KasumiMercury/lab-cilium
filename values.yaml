@@ -38,9 +38,9 @@ operator:
   resources:
     requests:
       cpu: 10m
-      memory: 128Mi
+      memory: 208Mi
     limits:
-      memory: 256Mi
+      memory: 208Mi
 
 # Requests from the observed peak (agent ~440Mi). No memory limit on the agent or Envoy: an OOM kill would
 # cut the node's datapath (and the Gateway for Envoy). No CPU limits anywhere (throttling)
@@ -52,7 +52,7 @@ envoy:
   resources:
     requests:
       cpu: 10m
-      memory: 64Mi
+      memory: 112Mi
   xffNumTrustedHopsL7PolicyIngress: 1
 
 # Restart the agents when cilium-config changes; most settings are only read at startup
